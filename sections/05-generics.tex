@@ -1,0 +1,7 @@
+\section{Generics}
+\begin{lstlisting}
+class Node<S> { S state; }         // generic class
+Node<S> n = new Node<>(state);     // <> infers the type
+static <T> void swap(T[] a, int i, int j) { ... } // generic method
+\end{lstlisting}
+Type parameters must be objects: \code{List<Integer>}, never \code{List<int>}.

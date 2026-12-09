@@ -1,0 +1,10 @@
+\section{Lambdas \& comparators}
+\begin{lstlisting}
+Runnable r = () -> { ... };                // no arg
+dom.forEach(v -> { ... });                 // one arg
+Comparator<Node> c = (a, b) -> Double.compare(a.cost, b.cost);
+Comparator.comparingDouble(Node::lowerBound); // method ref
+Comparator.comparingDouble(n -> -n.cost);  // reversed
+c.reversed();
+\end{lstlisting}
+Local variables used inside a lambda must be (effectively) \code{final}. To modify one, use a field or a 1-cell array: \code{int[] count = {0}; ... count[0]++;}

@@ -1,0 +1,30 @@
+name: Build cheat sheet
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cheatsheet.tex
+      - name: Check the cheat sheet fits on ONE page
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          pages=$(pdfinfo cheatsheet.pdf | awk '/^Pages:/ {print $2}')
+          echo "Pages: $pages"
+          if [ "$pages" -ne 1 ]; then
+            echo "::error::The cheat sheet must fit on a single page (got $pages). Make it more concise."
+            exit 1
+          fi
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: cheatsheet
+          path: cheatsheet.pdf

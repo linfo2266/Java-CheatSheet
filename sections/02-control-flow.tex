@@ -1,0 +1,16 @@
+\section{Control flow}
+\begin{lstlisting}
+if (x > 0) { ... } else if (x < 0) { ... } else { ... }
+int s = (x > 0) ? 1 : -1;          // ternary
+
+for (int i = 0; i < n; i++) { ... }
+for (int v : values) { ... }       // for-each
+while (!pq.isEmpty()) { ... }
+
+continue;   // next iteration
+break;      // exit the loop
+outer:
+for (int i = 0; i < n; i++)
+  for (int j = 0; j < n; j++)
+    if (found) break outer;        // exit both loops
+\end{lstlisting}

@@ -1,0 +1,24 @@
+\section{Basics}
+\begin{lstlisting}
+import java.util.*;            // List, Map, BitSet, PriorityQueue...
+System.out.println("x = " + x);
+String.format("%d items, cost %.2f", n, c);
+\end{lstlisting}
+\begin{tabular}{@{}ll|ll@{}}
+\code{int}  & 32 bits & \code{double}  & 64 bits \\
+\code{long} & 64 bits, \code{42L} & \code{boolean} & \code{true}/\code{false} \\
+\end{tabular}
+
+Wrappers (\code{Integer}, \code{Double}, \code{Boolean}\dots) are needed in generics: \code{List<Integer>}.
+\begin{lstlisting}
+final int N = 10;                  // constant
+int x = (int) 3.9;                 // cast -> 3
+int y = (int) Math.ceil(2.1);      // -> 3
+7 / 2 == 3;  7 / 2.0 == 3.5;  7 % 2 == 1;
+Integer.MAX_VALUE;  Integer.MIN_VALUE;
+Double.MAX_VALUE;   -Double.MAX_VALUE; // most negative
+Double.POSITIVE_INFINITY;
+Math.min(a, b); Math.max(a, b); Math.abs(a); Math.sqrt(a);
+\end{lstlisting}
+\textbf{Traps:} \code{Double.MIN_VALUE} is the smallest \emph{positive} double, not the most negative!
+\code{==} on objects (\code{Integer}, \code{Double}, \code{BitSet}\dots) compares references: use \code{.equals()}.

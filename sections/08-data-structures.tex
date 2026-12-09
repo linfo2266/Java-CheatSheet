@@ -1,0 +1,44 @@
+\section{Data structures (\code{java.util})}
+\begin{lstlisting}
+List<Integer> l = new ArrayList<>();    // or LinkedList
+l.add(x); l.get(i); l.set(i, x); l.remove(i); l.size();
+l.contains(x); l.isEmpty();
+Collections.sort(l, comparator);        // or l.sort(...)
+int[] arr = l.stream().mapToInt(i -> i).toArray();
+
+Deque<Integer> st = new ArrayDeque<>(); // stack (LIFO)
+st.push(x); st.pop(); st.peek();
+Queue<Integer> q = new LinkedList<>();  // queue (FIFO)
+q.add(x); q.poll(); q.peek();           // null if empty
+
+// min-heap: natural order (Comparable) or a Comparator
+PriorityQueue<Node> pq = new PriorityQueue<>(
+    Comparator.comparingDouble(Node::cost));
+pq.add(n); pq.poll(); pq.peek(); pq.isEmpty(); pq.size();
+
+Map<State, Double> g = new HashMap<>();
+g.put(k, v); g.get(k); g.containsKey(k); // get: null if absent
+g.getOrDefault(k, Double.MAX_VALUE);
+for (State k : g.keySet()) { ... }
+Set<Integer> s = new HashSet<>(); s.add(x); s.contains(x);
+\end{lstlisting}
+\subsection{BitSet}
+\begin{lstlisting}
+BitSet bs = new BitSet(n);              // all false
+bs.set(i); bs.clear(i); bs.get(i); bs.flip(i);
+bs.flip(1, n);                          // range [1, n)
+bs.cardinality(); bs.isEmpty();         // # bits set
+BitSet c = (BitSet) bs.clone();         // copy before modifying!
+a.and(b); a.or(b); a.andNot(b);         // in place on a
+for (int i = bs.nextSetBit(0); i >= 0; i = bs.nextSetBit(i + 1)) { }
+\end{lstlisting}
+\subsection{Objects as keys}
+A class used as key of a \code{HashMap}/\code{HashSet} must override \emph{both} \code{equals} and \code{hashCode}:
+\begin{lstlisting}
+@Override public boolean equals(Object o) {
+  if (!(o instanceof State)) return false;
+  State s = (State) o;
+  return pos == s.pos && toVisit.equals(s.toVisit);
+}
+@Override public int hashCode() { return Objects.hash(pos, toVisit); }
+\end{lstlisting}
