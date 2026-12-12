@@ -8,3 +8,25 @@ Comparator.comparingDouble(n -> -n.cost);  // reversed
 c.reversed();
 \end{lstlisting}
 Local variables used inside a lambda must be (effectively) \code{final}. To modify one, use a field or a 1-cell array: \code{int[] count = {0}; ... count[0]++;}
+
+\subsection{Sorting an array by a computed key}
+\code{Arrays.sort(a, cmp)} requires an \emph{object} array (\code{Integer[]}, \code{Node[]}\dots), never primitive \code{int[]}. Example: sorting a permutation \code{0..n-1} by a computed \code{double} key:
+\begin{lstlisting}
+Integer[] perm = new Integer[n];
+for (int i = 0; i < n; i++) perm[i] = i;
+// ascending by computed double key (e.g. ratio v[i] / w[i])
+Arrays.sort(perm,
+  Comparator.comparingDouble(i -> (double) v[i] / w[i]));
+// descending: negate key, or swap (j, i) in Double.compare
+Arrays.sort(perm,
+  Comparator.comparingDouble(i -> -(double) v[i] / w[i]));
+Arrays.sort(perm, (i, j) -> Double.compare(key(j), key(i)));
+// with .reversed(), state the lambda param type explicitly:
+Arrays.sort(perm,
+  Comparator.comparingDouble((Integer i) -> key(i)).reversed());
+// sort an existing int[] directly (only needs java.util.*):
+a = Arrays.stream(a).boxed()
+  .sorted(Comparator.comparingDouble(i -> -key(i)))
+  .mapToInt(i -> i).toArray();
+\end{lstlisting}
+\textbf{Trap:} never write \code{(int)(key(i) - key(j))} (truncates differences $< 1$ to \code{0}); always use \code{Double.compare} or \code{comparingDouble}.
